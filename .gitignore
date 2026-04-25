@@ -4,7 +4,11 @@
 
 # ─── Credentials & Secrets ───────────────────────────────────
 # NEVER commit any of these. Use env vars or secret managers.
-*.json
+# Allow project JSON files (package.json, tsconfig.json, tauri.conf.json, etc.)
+# Block only credential/key JSON files:
+*-key*.json
+*-credentials*.json
+*-bdb90*.json
 *.pem
 *.key
 *.p12
@@ -22,8 +26,6 @@
 
 # Service account files (Google Cloud, Firebase, etc.)
 *-service-account*.json
-*-credentials*.json
-*-key*.json
 firebase-adminsdk*.json
 gcloud-*.json
 service-account*.json
@@ -46,15 +48,6 @@ secrets*
 # ─── Screenshots & Renders ──────────────────────────────────
 renders/
 screenshots/
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.bmp
-*.tiff
-*.webp
-*.ico
-*.svg
 
 # ─── OS Files ────────────────────────────────────────────────
 .DS_Store
@@ -98,7 +91,7 @@ pnpm-debug.log*
 # ─── Rust / Tauri ────────────────────────────────────────────
 target/
 *.rs.bk
-Cargo.lock
+# Cargo.lock intentionally NOT ignored — binary app, should be committed
 
 # ─── Python ──────────────────────────────────────────────────
 __pycache__/
